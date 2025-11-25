@@ -1,0 +1,979 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>商品分类 - 校园二手物品交易平台</title>
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link href="https://cdn.jsdelivr.net/npm/font-awesome@4.7.0/css/font-awesome.min.css" rel="stylesheet">
+    <style>
+        /* 全局样式 */
+        :root {
+            --primary-color: #2c7be5;
+            --secondary-color: #0d6efd;
+            --accent-color: #ff6b6b;
+            --light-color: #f8f9fa;
+            --dark-color: #343a40;
+            --success-color: #10b981;
+            --warning-color: #f59e0b;
+            --danger-color: #ef4444;
+            --text-color: #333;
+            --text-secondary: #666;
+            --border-color: #e5e7eb;
+            --card-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+            --hover-shadow: 0 10px 25px rgba(0, 0, 0, 0.12);
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Microsoft YaHei', 'PingFang SC', 'Segoe UI', sans-serif;
+            background-color: #f8f9fa;
+            color: var(--text-color);
+            line-height: 1.6;
+            font-size: 16px;
+            opacity: 0;
+            transition: opacity 0.6s ease;
+        }
+
+        body.loaded {
+            opacity: 1;
+        }
+
+        /* 滚动条美化 */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: #f1f1f1;
+            border-radius: 4px;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: #888;
+            border-radius: 4px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: #555;
+        }
+
+        /* 导航栏样式 */
+        .navbar {
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            padding: 1rem 0;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+        }
+
+        .navbar-shadow {
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        .navbar-brand {
+            font-weight: bold;
+            color: var(--primary-color);
+            font-size: 1.5rem;
+            transition: all 0.3s ease;
+        }
+
+        .navbar-brand:hover {
+            color: var(--secondary-color);
+            transform: scale(1.05);
+        }
+
+        .nav-link {
+            color: #555;
+            font-weight: 500;
+            margin-right: 15px;
+            transition: all 0.3s ease;
+            border-radius: 8px;
+            padding: 0.5rem 1rem;
+            position: relative;
+        }
+
+        .nav-link:hover {
+            color: var(--primary-color);
+            background: rgba(44, 123, 229, 0.05);
+        }
+
+        .nav-link.active {
+            color: var(--primary-color);
+            font-weight: 600;
+            background: rgba(44, 123, 229, 0.05);
+        }
+
+        /* 搜索框样式 */
+        .search-input {
+            border-radius: 25px 0 0 25px;
+            border-right: none;
+            box-shadow: none;
+            border: 2px solid var(--border-color);
+            padding: 0.75rem 1rem;
+            transition: all 0.3s ease;
+        }
+
+        .search-input:focus {
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 0.3rem rgba(44, 123, 229, 0.2);
+            outline: none;
+        }
+
+        .search-btn {
+            border-radius: 0 25px 25px 0;
+            background-color: var(--primary-color);
+            border-color: var(--primary-color);
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 50px;
+        }
+
+        .search-btn:hover {
+            background-color: var(--secondary-color);
+            border-color: var(--secondary-color);
+            transform: translateX(1px);
+        }
+
+        /* 用户菜单样式 */
+        .user-menu .dropdown-menu {
+            right: 0;
+            left: auto;
+            min-width: 180px;
+            border: none;
+            border-radius: 12px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+            padding: 0.5rem 0;
+            animation: dropdownFade 0.3s ease-out;
+        }
+
+        @keyframes dropdownFade {
+            from {
+                opacity: 0;
+                transform: translateY(-10px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .user-menu .dropdown-item {
+            padding: 10px 16px;
+            transition: all 0.3s ease;
+            font-weight: 500;
+            border-left: 3px solid transparent;
+        }
+
+        .user-menu .dropdown-item:hover {
+            background-color: var(--light-color);
+            color: var(--primary-color);
+            border-left-color: var(--primary-color);
+            padding-left: 20px;
+        }
+
+        /* 主要内容区域 */
+        .main-content {
+            padding: 2rem 0;
+        }
+
+        /* 页脚样式 */
+        footer {
+            background-color: var(--dark-color);
+            color: white;
+            padding: 3rem 0;
+            margin-top: 50px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        footer::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: linear-gradient(90deg, var(--primary-color), var(--accent-color));
+        }
+
+        .footer-info h4 {
+            margin-bottom: 15px;
+            font-weight: 600;
+            font-size: 1.1rem;
+            position: relative;
+            padding-bottom: 0.5rem;
+        }
+
+        .footer-info h4::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 40px;
+            height: 3px;
+            background: var(--primary-color);
+            border-radius: 2px;
+        }
+
+        .footer-info ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        .footer-info li {
+            margin-bottom: 10px;
+        }
+
+        .footer-info a {
+            color: rgba(255, 255, 255, 0.7);
+            text-decoration: none;
+            transition: all 0.3s ease;
+            display: inline-block;
+        }
+
+        .footer-info a:hover {
+            color: white;
+            transform: translateX(3px);
+        }
+
+        .copyright {
+            text-align: center;
+            padding-top: 25px;
+            margin-top: 25px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: rgba(255, 255, 255, 0.7);
+            font-size: 0.9rem;
+        }
+
+        /* 按钮样式 */
+        .btn {
+            border-radius: 8px;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            padding: 0.6rem 1.25rem;
+            font-weight: 500;
+            position: relative;
+            overflow: hidden;
+            z-index: 1;
+        }
+
+        .btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+            transition: left 0.5s ease;
+            z-index: -1;
+        }
+
+        .btn:hover::before {
+            left: 100%;
+        }
+
+        .btn-primary {
+            background-color: var(--primary-color);
+            border-color: var(--primary-color);
+        }
+
+        .btn-primary:hover {
+            background-color: var(--secondary-color);
+            border-color: var(--secondary-color);
+            transform: translateY(-1px);
+            box-shadow: 0 4px 15px rgba(44, 123, 229, 0.4);
+        }
+
+        .btn-outline-primary {
+            color: var(--primary-color);
+            border-color: var(--primary-color);
+            transition: all 0.3s ease;
+        }
+
+        .btn-outline-primary:hover {
+            background-color: var(--primary-color);
+            color: white;
+            transform: translateY(-1px);
+            box-shadow: 0 4px 12px rgba(44, 123, 229, 0.3);
+        }
+
+        /* 卡片样式 */
+        .card {
+            border: 1px solid var(--border-color);
+            border-radius: 16px;
+            box-shadow: var(--card-shadow);
+            transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+            height: 100%;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .card::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: linear-gradient(45deg, transparent, rgba(255, 255, 255, 0.1), transparent);
+            transform: rotate(45deg);
+            transition: all 0.6s ease;
+            z-index: 0;
+        }
+
+        .card:hover::before {
+            left: 150%;
+            transition: left 0.8s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-8px);
+            box-shadow: var(--hover-shadow);
+            border-color: var(--primary-color);
+        }
+
+        .card-img-top {
+            border-radius: 16px 16px 0 0;
+            height: 200px;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .card:hover .card-img-top {
+            transform: scale(1.05);
+        }
+
+        .card-body {
+            padding: 1.5rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        .card-title {
+            font-weight: 700;
+            margin-bottom: 8px;
+            height: 52px;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            line-clamp: 2;
+            -webkit-box-orient: vertical;
+            transition: color 0.3s ease;
+        }
+
+        .card:hover .card-title {
+            color: var(--primary-color);
+        }
+
+        .card-text {
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+            line-height: 1.5;
+            margin-bottom: 1rem;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+            transition: color 0.3s ease;
+        }
+
+        .card:hover .card-text {
+            color: var(--text-color);
+        }
+
+        .card-price {
+            color: var(--accent-color);
+            font-weight: 700;
+            font-size: 1.25rem;
+            letter-spacing: -0.5px;
+            margin-bottom: 1rem;
+            display: inline-block;
+            transition: transform 0.3s ease;
+        }
+
+        .card:hover .card-price {
+            transform: scale(1.05);
+        }
+
+        /* 分类卡片样式 */
+        .category-card {
+            border: 1px solid var(--border-color);
+            border-radius: 16px;
+            padding: 2rem;
+            text-align: center;
+            transition: all 0.3s ease;
+            background: white;
+            box-shadow: var(--card-shadow);
+            min-height: 250px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .category-card:hover {
+            transform: translateY(-10px);
+            box-shadow: var(--hover-shadow);
+            border-color: var(--primary-color);
+            background: linear-gradient(135deg, white, rgba(44, 123, 229, 0.05));
+        }
+
+        .category-icon {
+            font-size: 3.5rem;
+            margin-bottom: 1rem;
+            color: var(--primary-color);
+            transition: transform 0.3s ease;
+        }
+
+        .category-card:hover .category-icon {
+            transform: scale(1.1) rotate(5deg);
+        }
+
+        .category-title {
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+            color: var(--dark-color);
+            font-size: 1.5rem;
+        }
+
+        .category-count {
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+            margin-bottom: 1rem;
+        }
+
+        .category-btn {
+            margin-top: auto;
+        }
+
+        /* 分类标题样式 */
+        .section-title {
+            text-align: center;
+            margin-bottom: 3rem;
+            position: relative;
+            padding-bottom: 1rem;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 4px;
+            background: linear-gradient(90deg, var(--primary-color), var(--secondary-color));
+            border-radius: 2px;
+        }
+
+        /* 响应式设计 */
+        @media (max-width: 1200px) {
+            .card-img-top {
+                height: 180px;
+            }
+
+            .h1 {
+                font-size: 2.25rem;
+            }
+
+            .h2 {
+                font-size: 1.75rem;
+            }
+        }
+
+        @media (max-width: 992px) {
+            .navbar {
+                padding: 0.75rem 0;
+            }
+
+            .navbar-collapse {
+                background: white;
+                border-radius: 12px;
+                padding: 1rem;
+                margin-top: 0.5rem;
+                box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            }
+
+            .navbar-nav .nav-link {
+                margin: 0.25rem 0;
+                border-radius: 6px;
+            }
+
+            .card-img-top {
+                height: 160px;
+            }
+
+            .h1 {
+                font-size: 2rem;
+            }
+
+            .h2 {
+                font-size: 1.5rem;
+            }
+        }
+
+        @media (max-width: 768px) {
+            body {
+                font-size: 15px;
+            }
+
+            .card-img-top {
+                height: 140px;
+            }
+
+            .card-body {
+                padding: 1.25rem;
+            }
+
+            .h1 {
+                font-size: 1.75rem;
+            }
+
+            .h2 {
+                font-size: 1.25rem;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .navbar-brand {
+                font-size: 1.25rem;
+            }
+
+            .card-img-top {
+                height: 120px;
+            }
+
+            .card-price {
+                font-size: 1.1rem;
+            }
+
+            .container {
+                padding: 0 1rem;
+            }
+
+            .btn {
+                width: 100%;
+                margin-bottom: 0.5rem;
+            }
+
+            .footer-info {
+                margin-bottom: 1.5rem;
+            }
+
+            .search-input {
+                padding-left: 1rem;
+            }
+
+            .h1 {
+                font-size: 1.5rem;
+            }
+
+            .h2 {
+                font-size: 1.125rem;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- 导航栏 -->
+    <nav class="navbar navbar-expand-lg navbar-light">
+        <div class="container">
+            <!-- Logo -->
+            <a class="navbar-brand" href="index.html">
+                <i class="fa fa-shopping-bag mr-2"></i>
+                校园二手交易
+            </a>
+
+            <!-- 切换按钮 -->
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"
+                aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <!-- 导航菜单 -->
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav mx-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="index.html">首页</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link active" href="category.html">商品分类</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="hot.html">热门推荐</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="request.html">求购信息</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="about.html">关于我们</a>
+                    </li>
+                </ul>
+
+                <!-- 搜索框 -->
+                <div class="d-flex me-3 position-relative">
+                    <input id="searchInput" class="form-control search-input" type="search" placeholder="搜索商品"
+                        aria-label="Search">
+                    <button id="searchButton" class="btn search-btn" type="button">
+                        <i class="fa fa-search"></i>
+                    </button>
+                </div>
+
+                <!-- 用户菜单 -->
+                <div class="user-menu dropdown">
+                    <button class="btn btn-outline-primary dropdown-toggle" type="button" id="userDropdown"
+                        data-bs-toggle="dropdown" aria-expanded="false">
+                        <i class="fa fa-user-circle mr-1"></i> 登录/注册
+                    </button>
+                    <ul class="dropdown-menu" aria-labelledby="userDropdown">
+                        <li><a class="dropdown-item" href="#" data-bs-toggle="modal" data-bs-target="#loginModal"><i
+                                    class="fa fa-sign-in mr-2"></i>登录</a></li>
+                        <li><a class="dropdown-item" href="#" data-bs-toggle="modal" data-bs-target="#registerModal"><i
+                                    class="fa fa-user-plus mr-2"></i>注册</a></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- 主要内容区域 -->
+    <div class="main-content">
+        <div class="container">
+            <!-- 页面标题 -->
+            <h1 class="section-title">商品分类</h1>
+
+            <!-- 分类卡片网格 -->
+            <div class="row g-4">
+                <!-- 图书文具分类 -->
+                <div class="col-12 col-sm-6 col-lg-3">
+                    <div class="category-card">
+                        <i class="fa fa-book category-icon"></i>
+                        <h3 class="category-title">图书文具</h3>
+                        <p class="category-count">128 件商品</p>
+                        <button class="btn btn-primary category-btn">查看商品</button>
+                    </div>
+                </div>
+
+                <!-- 电子产品分类 -->
+                <div class="col-12 col-sm-6 col-lg-3">
+                    <div class="category-card">
+                        <i class="fa fa-laptop category-icon"></i>
+                        <h3 class="category-title">电子产品</h3>
+                        <p class="category-count">96 件商品</p>
+                        <button class="btn btn-primary category-btn">查看商品</button>
+                    </div>
+                </div>
+
+                <!-- 服装鞋帽分类 -->
+                <div class="col-12 col-sm-6 col-lg-3">
+                    <div class="category-card">
+                        <i class="fa fa-shopping-bag category-icon"></i>
+                        <h3 class="category-title">服装鞋帽</h3>
+                        <p class="category-count">75 件商品</p>
+                        <button class="btn btn-primary category-btn">查看商品</button>
+                    </div>
+                </div>
+
+                <!-- 运动户外分类 -->
+                <div class="col-12 col-sm-6 col-lg-3">
+                    <div class="category-card">
+                        <i class="fa fa-futbol-o category-icon"></i>
+                        <h3 class="category-title">运动户外</h3>
+                        <p class="category-count">58 件商品</p>
+                        <button class="btn btn-primary category-btn">查看商品</button>
+                    </div>
+                </div>
+
+                <!-- 生活用品分类 -->
+                <div class="col-12 col-sm-6 col-lg-3">
+                    <div class="category-card">
+                        <i class="fa fa-home category-icon"></i>
+                        <h3 class="category-title">生活用品</h3>
+                        <p class="category-count">112 件商品</p>
+                        <button class="btn btn-primary category-btn">查看商品</button>
+                    </div>
+                </div>
+
+                <!-- 文娱用品分类 -->
+                <div class="col-12 col-sm-6 col-lg-3">
+                    <div class="category-card">
+                        <i class="fa fa-music category-icon"></i>
+                        <h3 class="category-title">文娱用品</h3>
+                        <p class="category-count">43 件商品</p>
+                        <button class="btn btn-primary category-btn">查看商品</button>
+                    </div>
+                </div>
+
+                <!-- 交通工具分类 -->
+                <div class="col-12 col-sm-6 col-lg-3">
+                    <div class="category-card">
+                        <i class="fa fa-bicycle category-icon"></i>
+                        <h3 class="category-title">交通工具</h3>
+                        <p class="category-count">28 件商品</p>
+                        <button class="btn btn-primary category-btn">查看商品</button>
+                    </div>
+                </div>
+
+                <!-- 其他分类 -->
+                <div class="col-12 col-sm-6 col-lg-3">
+                    <div class="category-card">
+                        <i class="fa fa-ellipsis-h category-icon"></i>
+                        <h3 class="category-title">其他分类</h3>
+                        <p class="category-count">64 件商品</p>
+                        <button class="btn btn-primary category-btn">查看商品</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 分类商品展示 -->
+            <div class="mt-12">
+                <h2 class="section-title">分类精选商品</h2>
+
+                <!-- 图书文具精选 -->
+                <div class="mb-10">
+                    <h3 class="mb-4 text-primary"><i class="fa fa-book mr-2"></i>图书文具精选</h3>
+                    <div class="row row-cols-1 row-cols-sm-2 row-cols-md-3 row-cols-lg-4 g-4">
+                        <!-- 商品卡片 -->
+                        <div class="col">
+                            <div class="card">
+                                <img src="https://picsum.photos/id/24/400/300" class="card-img-top" alt="Python编程书籍">
+                                <div class="card-body">
+                                    <h5 class="card-title">二手Python编程从入门到实践 书籍</h5>
+                                    <p class="card-text">九成新，无笔记，适合零基础学习Python编程</p>
+                                    <p class="card-price">¥35.00</p>
+                                    <div class="d-flex justify-content-between">
+                                        <button class="btn btn-primary btn-detail">查看详情</button>
+                                        <button class="btn btn-outline-primary">加入收藏</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="col">
+                            <div class="card">
+                                <img src="https://picsum.photos/id/25/400/300" class="card-img-top" alt="高等数学教材">
+                                <div class="card-body">
+                                    <h5 class="card-title">高等数学上下册 教材</h5>
+                                    <p class="card-text">同济大学第七版，轻微使用痕迹</p>
+                                    <p class="card-price">¥50.00</p>
+                                    <div class="d-flex justify-content-between">
+                                        <button class="btn btn-primary btn-detail">查看详情</button>
+                                        <button class="btn btn-outline-primary">加入收藏</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="col">
+                            <div class="card">
+                                <img src="https://picsum.photos/id/26/400/300" class="card-img-top" alt="机械键盘">
+                                <div class="card-body">
+                                    <h5 class="card-title">机械键盘 青轴 游戏办公通用</h5>
+                                    <p class="card-text">87键，USB接口，带背光</p>
+                                    <p class="card-price">¥89.00</p>
+                                    <div class="d-flex justify-content-between">
+                                        <button class="btn btn-primary btn-detail">查看详情</button>
+                                        <button class="btn btn-outline-primary">加入收藏</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="col">
+                            <div class="card">
+                                <img src="https://picsum.photos/id/27/400/300" class="card-img-top" alt="笔记本">
+                                <div class="card-body">
+                                    <h5 class="card-title">MUJI无印良品笔记本套装</h5>
+                                    <p class="card-text">全新，A5尺寸，横线款，10本装</p>
+                                    <p class="card-price">¥45.00</p>
+                                    <div class="d-flex justify-content-between">
+                                        <button class="btn btn-primary btn-detail">查看详情</button>
+                                        <button class="btn btn-outline-primary">加入收藏</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 电子产品精选 -->
+                <div class="mb-10">
+                    <h3 class="mb-4 text-primary"><i class="fa fa-laptop mr-2"></i>电子产品精选</h3>
+                    <div class="row row-cols-1 row-cols-sm-2 row-cols-md-3 row-cols-lg-4 g-4">
+                        <!-- 商品卡片 -->
+                        <div class="col">
+                            <div class="card">
+                                <img src="https://picsum.photos/id/28/400/300" class="card-img-top" alt="蓝牙耳机">
+                                <div class="card-body">
+                                    <h5 class="card-title">Sony WH-1000XM3 头戴式蓝牙耳机</h5>
+                                    <p class="card-text">95新，降噪效果出色，电池续航30小时</p>
+                                    <p class="card-price">¥850.00</p>
+                                    <div class="d-flex justify-content-between">
+                                        <button class="btn btn-primary btn-detail">查看详情</button>
+                                        <button class="btn btn-outline-primary">加入收藏</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="col">
+                            <div class="card">
+                                <img src="https://picsum.photos/id/29/400/300" class="card-img-top" alt="平板电脑">
+                                <div class="card-body">
+                                    <h5 class="card-title">iPad Air 3 64GB WiFi版</h5>
+                                    <p class="card-text">9成新，配件齐全，无划痕</p>
+                                    <p class="card-price">¥2300.00</p>
+                                    <div class="d-flex justify-content-between">
+                                        <button class="btn btn-primary btn-detail">查看详情</button>
+                                        <button class="btn btn-outline-primary">加入收藏</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="col">
+                            <div class="card">
+                                <img src="https://picsum.photos/id/30/400/300" class="card-img-top" alt="移动硬盘">
+                                <div class="card-body">
+                                    <h5 class="card-title">希捷 2TB 移动硬盘 USB3.0</h5>
+                                    <p class="card-text">全新未拆封，2.5英寸，防震设计</p>
+                                    <p class="card-price">¥320.00</p>
+                                    <div class="d-flex justify-content-between">
+                                        <button class="btn btn-primary btn-detail">查看详情</button>
+                                        <button class="btn btn-outline-primary">加入收藏</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="col">
+                            <div class="card">
+                                <img src="https://picsum.photos/id/31/400/300" class="card-img-top" alt="游戏手柄">
+                                <div class="card-body">
+                                    <h5 class="card-title">Xbox 游戏手柄 无线控制器</h5>
+                                    <p class="card-text">黑武士配色，带接收器，可蓝牙连接</p>
+                                    <p class="card-price">¥320.00</p>
+                                    <div class="d-flex justify-content-between">
+                                        <button class="btn btn-primary btn-detail">查看详情</button>
+                                        <button class="btn btn-outline-primary">加入收藏</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 页脚 -->
+    <footer>
+        <div class="container">
+            <div class="row">
+                <div class="col-md-4">
+                    <div class="footer-info">
+                        <h4>关于我们</h4>
+                        <p>校园二手交易平台致力于为学生提供便捷的二手物品交易服务，促进资源循环利用，共建绿色校园。</p>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="footer-info">
+                        <h4>快速链接</h4>
+                        <ul>
+                            <li><a href="index.html"><i class="fa fa-home mr-2"></i>首页</a></li>
+                            <li><a href="category.html"><i class="fa fa-th-large mr-2"></i>商品分类</a></li>
+                            <li><a href="hot.html"><i class="fa fa-fire mr-2"></i>热门推荐</a></li>
+                            <li><a href="request.html"><i class="fa fa-search mr-2"></i>求购信息</a></li>
+                            <li><a href="about.html"><i class="fa fa-info-circle mr-2"></i>关于我们</a></li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="footer-info">
+                        <h4>联系方式</h4>
+                        <ul>
+                            <li><a href="#"><i class="fa fa-envelope mr-2"></i>support@campus二手.com</a></li>
+                            <li><a href="#"><i class="fa fa-phone mr-2"></i>138-0000-0000</a></li>
+                            <li><a href="#"><i class="fa fa-map-marker mr-2"></i>校园科技楼301室</a></li>
+                        </ul>
+                        <div class="mt-3">
+                            <a href="#" class="text-white mr-3"><i class="fa fa-weixin fa-lg"></i></a>
+                            <a href="#" class="text-white mr-3"><i class="fa fa-weibo fa-lg"></i></a>
+                            <a href="#" class="text-white"><i class="fa fa-qq fa-lg"></i></a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="copyright">
+                <p>&copy; 2024 校园二手交易平台. 保留所有权利.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Bootstrap Bundle with Popper -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // 页面加载完成后的初始化
+        document.addEventListener('DOMContentLoaded', function() {
+            // 页面加载动画
+            setTimeout(function() {
+                document.body.classList.add('loaded');
+            }, 300);
+
+            // 滚动监听，为导航栏添加阴影
+            window.addEventListener('scroll', function() {
+                const navbar = document.querySelector('.navbar');
+                if (window.scrollY > 10) {
+                    navbar.classList.add('navbar-shadow');
+                } else {
+                    navbar.classList.remove('navbar-shadow');
+                }
+            });
+
+            // 搜索功能
+            document.getElementById('searchButton').addEventListener('click', function() {
+                const searchTerm = document.getElementById('searchInput').value.trim();
+                if (searchTerm) {
+                    alert('搜索: ' + searchTerm);
+                    // 这里可以添加实际的搜索逻辑
+                }
+            });
+
+            // 为分类卡片的按钮添加点击事件
+            const categoryButtons = document.querySelectorAll('.category-btn');
+            categoryButtons.forEach(button => {
+                button.addEventListener('click', function() {
+                    const categoryName = this.closest('.category-card').querySelector('.category-title').textContent;
+                    alert('查看' + categoryName + '分类商品');
+                    // 这里可以添加分类筛选逻辑
+                });
+            });
+
+            // 为查看详情按钮添加点击事件
+            const detailButtons = document.querySelectorAll('.btn-detail');
+            detailButtons.forEach(button => {
+                button.addEventListener('click', function() {
+                    const productName = this.closest('.card-body').querySelector('.card-title').textContent;
+                    alert('查看商品详情: ' + productName);
+                    // 这里可以添加打开商品详情模态框的逻辑
+                });
+            });
+        });
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,1242 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>求购信息 - 校园二手交易平台</title>
+    <!-- 引入Bootstrap CSS -->
+    <link href="https://cdn.bootcdn.net/ajax/libs/twitter-bootstrap/5.1.3/css/bootstrap.min.css" rel="stylesheet">
+    <!-- 引入Font Awesome图标 -->
+    <link href="https://cdn.bootcdn.net/ajax/libs/font-awesome/5.15.4/css/all.min.css" rel="stylesheet">
+    <style>
+        /* 全局变量 */
+        :root {
+            --primary-color: #165DFF;
+            --success-color: #52C41A;
+            --warning-color: #FAAD14;
+            --danger-color: #FF4D4F;
+            --gray-100: #F5F5F5;
+            --gray-200: #E5E5E5;
+            --gray-300: #D9D9D9;
+            --gray-400: #BFBFBF;
+            --gray-500: #8C8C8C;
+            --gray-600: #595959;
+            --gray-700: #434343;
+            --gray-800: #262626;
+            --gray-900: #1F1F1F;
+            --text-primary: #262626;
+            --text-secondary: #595959;
+            --text-tertiary: #8C8C8C;
+            --box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+            --transition: all 0.3s ease;
+        }
+
+        /* 基础样式 */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            color: var(--text-primary);
+            background-color: var(--gray-100);
+            line-height: 1.6;
+        }
+
+        a {
+            color: var(--primary-color);
+            text-decoration: none;
+            transition: var(--transition);
+        }
+
+        a:hover {
+            color: #4080FF;
+            text-decoration: underline;
+        }
+
+        /* 导航栏样式 */
+        .navbar {
+            background-color: #fff;
+            box-shadow: var(--box-shadow);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .navbar-brand {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: var(--primary-color);
+        }
+
+        .nav-item {
+            margin: 0 8px;
+        }
+
+        .nav-link {
+            color: var(--gray-700);
+            font-weight: 500;
+            position: relative;
+        }
+
+        .nav-link:hover,
+        .nav-link.active {
+            color: var(--primary-color);
+        }
+
+        .nav-link.active::after {
+            content: '';
+            position: absolute;
+            bottom: -4px;
+            left: 0;
+            width: 100%;
+            height: 2px;
+            background-color: var(--primary-color);
+        }
+
+        /* 主内容区域 */
+        .main-content {
+            min-height: calc(100vh - 160px);
+            padding: 30px 0;
+        }
+
+        /* 求购信息卡片 */
+        .request-card {
+            background-color: #fff;
+            border-radius: 8px;
+            box-shadow: var(--box-shadow);
+            padding: 20px;
+            margin-bottom: 20px;
+            transition: var(--transition);
+        }
+
+        .request-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 16px rgba(0, 0, 0, 0.1);
+        }
+
+        .request-card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 12px;
+        }
+
+        .request-title {
+            font-size: 1.25rem;
+            font-weight: 600;
+            color: var(--gray-800);
+            margin-bottom: 8px;
+        }
+
+        .request-info {
+            display: flex;
+            align-items: center;
+            color: var(--text-tertiary);
+            font-size: 0.875rem;
+        }
+
+        .request-info i {
+            margin-right: 5px;
+        }
+
+        .request-info span {
+            margin-right: 15px;
+        }
+
+        .request-desc {
+            color: var(--text-secondary);
+            margin-bottom: 15px;
+            line-height: 1.5;
+        }
+
+        .request-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 15px;
+        }
+
+        .request-tag {
+            display: inline-block;
+            background-color: var(--gray-100);
+            color: var(--gray-600);
+            padding: 4px 12px;
+            border-radius: 16px;
+            font-size: 0.8125rem;
+        }
+
+        .request-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .request-price {
+            font-size: 1.125rem;
+            font-weight: 600;
+            color: var(--danger-color);
+        }
+
+        .request-actions {
+            display: flex;
+            gap: 10px;
+        }
+
+        /* 筛选栏样式 */
+        .filter-bar {
+            background-color: #fff;
+            border-radius: 8px;
+            box-shadow: var(--box-shadow);
+            padding: 15px 20px;
+            margin-bottom: 25px;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .filter-group {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 10px;
+        }
+
+        .filter-group label {
+            margin-right: 5px;
+            font-weight: 500;
+            color: var(--gray-700);
+        }
+
+        .filter-group select,
+        .filter-group input {
+            padding: 6px 12px;
+            border: 1px solid var(--gray-300);
+            border-radius: 4px;
+            font-size: 0.875rem;
+        }
+
+        .filter-group input:focus,
+        .filter-group select:focus {
+            outline: none;
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 2px rgba(22, 93, 255, 0.1);
+        }
+
+        .search-input {
+            width: 250px;
+        }
+
+        /* 按钮样式 */
+        .btn {
+            padding: 8px 20px;
+            border-radius: 6px;
+            font-size: 0.875rem;
+            font-weight: 500;
+            transition: var(--transition);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 5px;
+        }
+
+        .btn-primary {
+            background-color: var(--primary-color);
+            border-color: var(--primary-color);
+            color: #fff;
+        }
+
+        .btn-primary:hover {
+            background-color: #4080FF;
+            border-color: #4080FF;
+        }
+
+        .btn-outline-primary {
+            border-color: var(--primary-color);
+            color: var(--primary-color);
+            background-color: transparent;
+        }
+
+        .btn-outline-primary:hover {
+            background-color: var(--primary-color);
+            color: #fff;
+        }
+
+        .btn-success {
+            background-color: var(--success-color);
+            border-color: var(--success-color);
+            color: #fff;
+        }
+
+        .btn-success:hover {
+            background-color: #73D13D;
+            border-color: #73D13D;
+        }
+
+        /* 分页样式 */
+        .pagination {
+            display: flex;
+            justify-content: center;
+            margin-top: 40px;
+        }
+
+        .pagination .page-item .page-link {
+            color: var(--primary-color);
+            border: 1px solid var(--gray-300);
+            margin: 0 4px;
+            border-radius: 4px;
+            min-width: 36px;
+            height: 36px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .pagination .page-item.active .page-link {
+            background-color: var(--primary-color);
+            border-color: var(--primary-color);
+            color: #fff;
+        }
+
+        .pagination .page-item .page-link:hover:not(.active) {
+            background-color: var(--gray-100);
+            border-color: var(--gray-300);
+        }
+
+        /* 求购详情模态框 */
+        .modal-content {
+            border-radius: 8px;
+            border: none;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15);
+        }
+
+        .modal-header {
+            border-bottom: 1px solid var(--gray-200);
+            padding: 20px 24px;
+        }
+
+        .modal-title {
+            font-size: 1.25rem;
+            font-weight: 600;
+            color: var(--gray-800);
+        }
+
+        .modal-body {
+            padding: 24px;
+        }
+
+        .modal-footer {
+            border-top: 1px solid var(--gray-200);
+            padding: 16px 24px;
+        }
+
+        /* 标签 */
+        .tag {
+            display: inline-block;
+            padding: 4px 12px;
+            border-radius: 16px;
+            font-size: 0.8125rem;
+            font-weight: 500;
+            margin-right: 8px;
+            margin-bottom: 8px;
+        }
+
+        .tag-primary {
+            background-color: rgba(22, 93, 255, 0.1);
+            color: var(--primary-color);
+        }
+
+        .tag-secondary {
+            background-color: rgba(140, 140, 140, 0.1);
+            color: var(--gray-600);
+        }
+
+        /* 页脚样式 */
+        .footer {
+            background-color: #fff;
+            padding: 40px 0 20px;
+            border-top: 1px solid var(--gray-200);
+            margin-top: 50px;
+        }
+
+        .footer-top {
+            margin-bottom: 30px;
+        }
+
+        .footer-logo {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: var(--primary-color);
+            margin-bottom: 15px;
+        }
+
+        .footer-description {
+            color: var(--text-secondary);
+            margin-bottom: 20px;
+            line-height: 1.6;
+        }
+
+        .footer-title {
+            font-size: 1.125rem;
+            font-weight: 600;
+            color: var(--gray-800);
+            margin-bottom: 20px;
+        }
+
+        .footer-links {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 10px;
+        }
+
+        .footer-links a {
+            color: var(--text-secondary);
+            transition: var(--transition);
+        }
+
+        .footer-links a:hover {
+            color: var(--primary-color);
+            text-decoration: none;
+        }
+
+        .footer-bottom {
+            border-top: 1px solid var(--gray-200);
+            padding-top: 20px;
+            text-align: center;
+            color: var(--text-tertiary);
+            font-size: 0.875rem;
+        }
+
+        /* 响应式设计 */
+        @media (max-width: 768px) {
+            .filter-bar {
+                flex-direction: column;
+                align-items: stretch;
+            }
+
+            .filter-group {
+                flex-direction: column;
+                align-items: stretch;
+                margin-bottom: 15px;
+            }
+
+            .search-input {
+                width: 100%;
+            }
+
+            .request-card-header {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .request-info {
+                flex-wrap: wrap;
+            }
+        }
+
+        /* 发布求购按钮 */
+        .publish-btn {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background-color: var(--primary-color);
+            color: #fff;
+            border: none;
+            box-shadow: 0 4px 12px rgba(22, 93, 255, 0.4);
+            font-size: 1.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: var(--transition);
+            z-index: 99;
+        }
+
+        .publish-btn:hover {
+            background-color: #4080FF;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(22, 93, 255, 0.5);
+        }
+
+        /* 统计卡片 */
+        .stats-card {
+            background-color: #fff;
+            border-radius: 8px;
+            box-shadow: var(--box-shadow);
+            padding: 20px;
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        .stats-number {
+            font-size: 2rem;
+            font-weight: bold;
+            color: var(--primary-color);
+            margin-bottom: 8px;
+        }
+
+        .stats-label {
+            color: var(--text-secondary);
+            font-size: 0.875rem;
+        }
+    </style>
+</head>
+<body>
+    <!-- 导航栏 -->
+    <nav class="navbar navbar-expand-lg navbar-light bg-white">
+        <div class="container">
+            <!-- Logo -->
+            <a class="navbar-brand" href="shoppingweb.html">
+                <i class="fas fa-shopping-bag text-primary"></i>
+                <span class="ml-2">校园二手交易</span>
+            </a>
+
+            <!-- 移动端菜单切换按钮 -->
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <!-- 导航菜单 -->
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav mx-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="index.html">首页</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="category.html">商品分类</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="hot.html">热门推荐</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link active" href="request.html">求购信息</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="about.html">关于我们</a>
+                    </li>
+                </ul>
+            </div>
+
+            <!-- 搜索框和用户菜单 -->
+            <div class="navbar-right d-flex align-items-center">
+                <div class="search-box me-3">
+                    <div class="input-group">
+                        <input type="text" class="form-control" placeholder="搜索求购信息..." aria-label="搜索">
+                        <button class="btn btn-primary" type="button">
+                            <i class="fas fa-search"></i>
+                        </button>
+                    </div>
+                </div>
+                <div class="user-menu dropdown">
+                    <button class="btn btn-outline-primary dropdown-toggle" type="button" id="userMenuBtn" data-bs-toggle="dropdown" aria-expanded="false">
+                        <i class="fas fa-user-circle"></i>
+                        <span class="d-none d-lg-inline ml-2">我的</span>
+                    </button>
+                    <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="userMenuBtn">
+                        <li><a class="dropdown-item" href="#"><i class="fas fa-user"></i> 个人中心</a></li>
+                        <li><a class="dropdown-item" href="#"><i class="fas fa-heart"></i> 我的收藏</a></li>
+                        <li><a class="dropdown-item" href="#"><i class="fas fa-clock"></i> 浏览历史</a></li>
+                        <li><a class="dropdown-item" href="#"><i class="fas fa-cog"></i> 设置</a></li>
+                        <li><hr class="dropdown-divider"></li>
+                        <li><a class="dropdown-item text-danger" href="#"><i class="fas fa-sign-out-alt"></i> 退出登录</a></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- 主内容区域 -->
+    <div class="container main-content">
+        <div class="row">
+            <!-- 左侧统计信息 -->
+            <div class="col-lg-3">
+                <div class="row">
+                    <div class="col-md-6">
+                        <div class="stats-card">
+                            <div class="stats-number">582</div>
+                            <div class="stats-label">总求购数</div>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="stats-card">
+                            <div class="stats-number">142</div>
+                            <div class="stats-label">今日新增</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="stats-card mt-4">
+                    <div class="stats-number">96%</div>
+                    <div class="stats-label">成功率</div>
+                </div>
+                <!-- 求购分类统计 -->
+                <div class="bg-white rounded-lg shadow-sm p-4 mt-4">
+                    <h5 class="text-gray-800 font-semibold mb-3">求购分类分布</h5>
+                    <ul class="list-unstyled">
+                        <li class="d-flex justify-content-between align-items-center py-2 border-bottom border-gray-100">
+                            <span class="text-gray-600"><i class="fas fa-book mr-2 text-primary"></i>图书文具</span>
+                            <span class="text-gray-800 font-medium">38%</span>
+                        </li>
+                        <li class="d-flex justify-content-between align-items-center py-2 border-bottom border-gray-100">
+                            <span class="text-gray-600"><i class="fas fa-laptop mr-2 text-info"></i>电子产品</span>
+                            <span class="text-gray-800 font-medium">25%</span>
+                        </li>
+                        <li class="d-flex justify-content-between align-items-center py-2 border-bottom border-gray-100">
+                            <span class="text-gray-600"><i class="fas fa-tshirt mr-2 text-success"></i>服装鞋帽</span>
+                            <span class="text-gray-800 font-medium">15%</span>
+                        </li>
+                        <li class="d-flex justify-content-between align-items-center py-2 border-bottom border-gray-100">
+                            <span class="text-gray-600"><i class="fas fa-mobile-alt mr-2 text-warning"></i>数码产品</span>
+                            <span class="text-gray-800 font-medium">12%</span>
+                        </li>
+                        <li class="d-flex justify-content-between align-items-center py-2">
+                            <span class="text-gray-600"><i class="fas fa-ellipsis-h mr-2 text-danger"></i>其他分类</span>
+                            <span class="text-gray-800 font-medium">10%</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- 右侧求购信息列表 -->
+            <div class="col-lg-9">
+                <!-- 筛选和排序 -->
+                <div class="filter-bar">
+                    <div class="filter-group">
+                        <label for="category-filter">分类：</label>
+                        <select id="category-filter" class="form-select">
+                            <option value="all">全部分类</option>
+                            <option value="book">图书文具</option>
+                            <option value="electronics">电子产品</option>
+                            <option value="clothing">服装鞋帽</option>
+                            <option value="digital">数码产品</option>
+                            <option value="sports">运动户外</option>
+                            <option value="beauty">美妆个护</option>
+                            <option value="home">家居日用</option>
+                            <option value="other">其他分类</option>
+                        </select>
+                    </div>
+                    <div class="filter-group">
+                        <label for="sort-filter">排序：</label>
+                        <select id="sort-filter" class="form-select">
+                            <option value="newest">最新发布</option>
+                            <option value="price-asc">价格从低到高</option>
+                            <option value="price-desc">价格从高到低</option>
+                            <option value="popular">热门程度</option>
+                        </select>
+                    </div>
+                    <div class="filter-group">
+                        <div class="input-group">
+                            <input type="text" id="search-input" class="form-control search-input" placeholder="搜索求购信息...">
+                            <button class="btn btn-primary" type="button">
+                                <i class="fas fa-search"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 求购信息列表 -->
+                <div class="request-list">
+                    <!-- 求购信息卡片1 -->
+                    <div class="request-card" data-id="1">
+                        <div class="request-card-header">
+                            <div>
+                                <h3 class="request-title">求购Python编程从入门到实践 第二版</h3>
+                                <div class="request-info">
+                                    <span><i class="fas fa-user"></i> student1</span>
+                                    <span><i class="far fa-clock"></i> 2小时前</span>
+                                    <span><i class="fas fa-map-marker-alt"></i> 南校区</span>
+                                </div>
+                            </div>
+                            <div>
+                                <span class="request-price">¥30-50</span>
+                            </div>
+                        </div>
+                        <p class="request-desc">求购《Python编程从入门到实践》第二版，要求九成新以上，无笔记或笔记较少。希望是正版图书，最好能够当面交易。</p>
+                        <div class="request-tags">
+                            <span class="tag tag-primary">图书文具</span>
+                            <span class="tag tag-secondary">Python</span>
+                            <span class="tag tag-secondary">编程</span>
+                            <span class="tag tag-secondary">二手书</span>
+                        </div>
+                        <div class="request-footer">
+                            <div class="request-status">
+                                <span class="badge bg-primary">进行中</span>
+                            </div>
+                            <div class="request-actions">
+                                <button class="btn btn-outline-primary btn-sm" onclick="showRequestDetail(1)">
+                                    <i class="fas fa-eye"></i> 查看详情
+                                </button>
+                                <button class="btn btn-success btn-sm">
+                                    <i class="fas fa-handshake"></i> 我有闲置
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 求购信息卡片2 -->
+                    <div class="request-card" data-id="2">
+                        <div class="request-card-header">
+                            <div>
+                                <h3 class="request-title">求购二手小米Air 13.3英寸笔记本电脑</h3>
+                                <div class="request-info">
+                                    <span><i class="fas fa-user"></i> student2</span>
+                                    <span><i class="far fa-clock"></i> 昨天 15:30</span>
+                                    <span><i class="fas fa-map-marker-alt"></i> 北校区</span>
+                                </div>
+                            </div>
+                            <div>
+                                <span class="request-price">¥2000-3000</span>
+                            </div>
+                        </div>
+                        <p class="request-desc">求购二手小米Air 13.3英寸笔记本电脑，配置i5或i7处理器，8G以上内存，256G以上固态硬盘。要求外观完好，无明显划痕，电池续航正常，可流畅运行编程软件。</p>
+                        <div class="request-tags">
+                            <span class="tag tag-primary">电子产品</span>
+                            <span class="tag tag-secondary">小米</span>
+                            <span class="tag tag-secondary">笔记本</span>
+                            <span class="tag tag-secondary">电脑</span>
+                        </div>
+                        <div class="request-footer">
+                            <div class="request-status">
+                                <span class="badge bg-primary">进行中</span>
+                            </div>
+                            <div class="request-actions">
+                                <button class="btn btn-outline-primary btn-sm" onclick="showRequestDetail(2)">
+                                    <i class="fas fa-eye"></i> 查看详情
+                                </button>
+                                <button class="btn btn-success btn-sm">
+                                    <i class="fas fa-handshake"></i> 我有闲置
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 求购信息卡片3 -->
+                    <div class="request-card" data-id="3">
+                        <div class="request-card-header">
+                            <div>
+                                <h3 class="request-title">求购羽毛球拍和羽毛球套装</h3>
+                                <div class="request-info">
+                                    <span><i class="fas fa-user"></i> student3</span>
+                                    <span><i class="far fa-clock"></i> 2天前</span>
+                                    <span><i class="fas fa-map-marker-alt"></i> 东校区</span>
+                                </div>
+                            </div>
+                            <div>
+                                <span class="request-price">¥50-100</span>
+                            </div>
+                        </div>
+                        <p class="request-desc">求购羽毛球拍一副（双打用，两支），最好是尤尼克斯或李宁品牌，要求球拍无损坏，网线张力正常。同时求购一盒羽毛球（12个装），新旧不限但要能正常使用。</p>
+                        <div class="request-tags">
+                            <span class="tag tag-primary">运动户外</span>
+                            <span class="tag tag-secondary">羽毛球</span>
+                            <span class="tag tag-secondary">球拍</span>
+                            <span class="tag tag-secondary">体育用品</span>
+                        </div>
+                        <div class="request-footer">
+                            <div class="request-status">
+                                <span class="badge bg-success">已完成</span>
+                            </div>
+                            <div class="request-actions">
+                                <button class="btn btn-outline-primary btn-sm" onclick="showRequestDetail(3)">
+                                    <i class="fas fa-eye"></i> 查看详情
+                                </button>
+                                <button class="btn btn-success btn-sm" disabled>
+                                    <i class="fas fa-check-circle"></i> 已完成
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 求购信息卡片4 -->
+                    <div class="request-card" data-id="4">
+                        <div class="request-card-header">
+                            <div>
+                                <h3 class="request-title">求购考研英语词汇书和历年真题</h3>
+                                <div class="request-info">
+                                    <span><i class="fas fa-user"></i> student4</span>
+                                    <span><i class="far fa-clock"></i> 3天前</span>
+                                    <span><i class="fas fa-map-marker-alt"></i> 南校区</span>
+                                </div>
+                            </div>
+                            <div>
+                                <span class="request-price">¥30-80</span>
+                            </div>
+                        </div>
+                        <p class="request-desc">求购考研英语词汇书（如红宝书、恋恋有词等）和考研英语历年真题（近十年）。词汇书希望九成新以上，真题最好是未做过的或者笔记较少的。可以分开购买。</p>
+                        <div class="request-tags">
+                            <span class="tag tag-primary">图书文具</span>
+                            <span class="tag tag-secondary">考研</span>
+                            <span class="tag tag-secondary">英语</span>
+                            <span class="tag tag-secondary">真题</span>
+                        </div>
+                        <div class="request-footer">
+                            <div class="request-status">
+                                <span class="badge bg-primary">进行中</span>
+                            </div>
+                            <div class="request-actions">
+                                <button class="btn btn-outline-primary btn-sm" onclick="showRequestDetail(4)">
+                                    <i class="fas fa-eye"></i> 查看详情
+                                </button>
+                                <button class="btn btn-success btn-sm">
+                                    <i class="fas fa-handshake"></i> 我有闲置
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 求购信息卡片5 -->
+                    <div class="request-card" data-id="5">
+                        <div class="request-card-header">
+                            <div>
+                                <h3 class="request-title">求购iPhone充电器和数据线</h3>
+                                <div class="request-info">
+                                    <span><i class="fas fa-user"></i> student5</span>
+                                    <span><i class="far fa-clock"></i> 4天前</span>
+                                    <span><i class="fas fa-map-marker-alt"></i> 西校区</span>
+                                </div>
+                            </div>
+                            <div>
+                                <span class="request-price">¥20-50</span>
+                            </div>
+                        </div>
+                        <p class="request-desc">求购iPhone原装或MFi认证的充电器和数据线，适用于iPhone 11及以上机型。要求功能正常，最好能提供购买凭证。可单独购买充电器或数据线。</p>
+                        <div class="request-tags">
+                            <span class="tag tag-primary">数码产品</span>
+                            <span class="tag tag-secondary">iPhone</span>
+                            <span class="tag tag-secondary">充电器</span>
+                            <span class="tag tag-secondary">数据线</span>
+                        </div>
+                        <div class="request-footer">
+                            <div class="request-status">
+                                <span class="badge bg-success">已完成</span>
+                            </div>
+                            <div class="request-actions">
+                                <button class="btn btn-outline-primary btn-sm" onclick="showRequestDetail(5)">
+                                    <i class="fas fa-eye"></i> 查看详情
+                                </button>
+                                <button class="btn btn-success btn-sm" disabled>
+                                    <i class="fas fa-check-circle"></i> 已完成
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 分页 -->
+                <nav aria-label="Page navigation">
+                    <ul class="pagination">
+                        <li class="page-item disabled">
+                            <a class="page-link" href="#" aria-label="Previous">
+                                <span aria-hidden="true">&laquo;</span>
+                            </a>
+                        </li>
+                        <li class="page-item active"><a class="page-link" href="#">1</a></li>
+                        <li class="page-item"><a class="page-link" href="#">2</a></li>
+                        <li class="page-item"><a class="page-link" href="#">3</a></li>
+                        <li class="page-item"><a class="page-link" href="#">4</a></li>
+                        <li class="page-item"><a class="page-link" href="#">5</a></li>
+                        <li class="page-item">
+                            <a class="page-link" href="#" aria-label="Next">
+                                <span aria-hidden="true">&raquo;</span>
+                            </a>
+                        </li>
+                    </ul>
+                </nav>
+            </div>
+        </div>
+    </div>
+
+    <!-- 发布求购按钮 -->
+    <button class="publish-btn" id="publishRequestBtn" data-bs-toggle="modal" data-bs-target="#publishRequestModal">
+        <i class="fas fa-plus"></i>
+    </button>
+
+    <!-- 求购详情模态框 -->
+    <div class="modal fade" id="requestDetailModal" tabindex="-1" aria-labelledby="requestDetailModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="requestDetailModalLabel">求购信息详情</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <div class="request-detail-content">
+                        <h2 id="detail-title" class="text-2xl font-bold mb-4">求购Python编程从入门到实践 第二版</h2>
+                        
+                        <div class="detail-info mb-6">
+                            <div class="d-flex flex-wrap gap-4">
+                                <div class="detail-price">
+                                    <span class="text-gray-500">预算价格：</span>
+                                    <span class="text-xl font-bold text-danger">¥30-50</span>
+                                </div>
+                                <div class="detail-status">
+                                    <span class="text-gray-500">状态：</span>
+                                    <span class="badge bg-primary">进行中</span>
+                                </div>
+                                <div class="detail-time">
+                                    <span class="text-gray-500">发布时间：</span>
+                                    <span id="detail-time">2023-05-15 10:30</span>
+                                </div>
+                                <div class="detail-location">
+                                    <span class="text-gray-500">交易地点：</span>
+                                    <span id="detail-location">南校区</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="detail-user mb-6">
+                            <div class="d-flex items-center">
+                                <div class="user-avatar me-3">
+                                    <img src="https://via.placeholder.com/50" alt="用户头像" class="rounded-full">
+                                </div>
+                                <div>
+                                    <h4 class="font-semibold" id="detail-username">student1</h4>
+                                    <div class="user-stats">
+                                        <span class="text-sm text-gray-500">信誉评分：<i class="fas fa-star text-warning"></i><i class="fas fa-star text-warning"></i><i class="fas fa-star text-warning"></i><i class="fas fa-star text-warning"></i><i class="fas fa-star-half-alt text-warning"></i></span>
+                                        <span class="text-sm text-gray-500 ms-3">已完成交易：23笔</span>
+                                    </div>
+                                </div>
+                                <button class="btn btn-outline-primary ms-auto">
+                                    <i class="fas fa-comment"></i> 联系TA
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="detail-description mb-6">
+                            <h3 class="text-lg font-semibold mb-3">详细描述</h3>
+                            <p class="text-gray-700 leading-relaxed">
+                                求购《Python编程从入门到实践》第二版，要求九成新以上，无笔记或笔记较少。希望是正版图书，最好能够当面交易。
+                                <br><br>
+                                本人是计算机专业的大一学生，刚开始学习Python编程，听说这本书是入门的经典教材，所以想购买一本二手的，价格合适的话可以接受。
+                                <br><br>
+                                另外，如果有配套的学习资料或者学习心得，也欢迎一起分享。
+                            </p>
+                        </div>
+
+                        <div class="detail-tags mb-6">
+                            <h3 class="text-lg font-semibold mb-3">相关标签</h3>
+                            <div class="tags">
+                                <span class="tag tag-primary">图书文具</span>
+                                <span class="tag tag-secondary">Python</span>
+                                <span class="tag tag-secondary">编程</span>
+                                <span class="tag tag-secondary">二手书</span>
+                            </div>
+                        </div>
+
+                        <div class="detail-responses mb-6">
+                            <h3 class="text-lg font-semibold mb-3">已有回应 (<span id="response-count">3</span>)</h3>
+                            <div class="responses-list">
+                                <!-- 回应1 -->
+                                <div class="response-item p-4 border border-gray-200 rounded-lg mb-4">
+                                    <div class="response-header d-flex justify-content-between items-center mb-2">
+                                        <div class="response-user d-flex items-center">
+                                            <img src="https://via.placeholder.com/32" alt="用户头像" class="rounded-full mr-2">
+                                            <span class="font-medium">seller1</span>
+                                        </div>
+                                        <div class="response-time text-sm text-gray-500">2023-05-15 11:45</div>
+                                    </div>
+                                    <div class="response-content text-gray-700 mb-3">
+                                        我有一本《Python编程从入门到实践》第二版，九成新，只有少量笔记，35元出，可在南校区见面交易。
+                                    </div>
+                                    <div class="response-footer">
+                                        <button class="btn btn-sm btn-primary">接受此回应</button>
+                                        <button class="btn btn-sm btn-outline-gray ml-2">忽略</button>
+                                    </div>
+                                </div>
+                                
+                                <!-- 回应2 -->
+                                <div class="response-item p-4 border border-gray-200 rounded-lg mb-4">
+                                    <div class="response-header d-flex justify-content-between items-center mb-2">
+                                        <div class="response-user d-flex items-center">
+                                            <img src="https://via.placeholder.com/32" alt="用户头像" class="rounded-full mr-2">
+                                            <span class="font-medium">seller2</span>
+                                        </div>
+                                        <div class="response-time text-sm text-gray-500">2023-05-15 13:20</div>
+                                    </div>
+                                    <div class="response-content text-gray-700 mb-3">
+                                        我有一本全新未拆封的，45元，可小刀，支持校内任何地点交易。
+                                    </div>
+                                    <div class="response-footer">
+                                        <button class="btn btn-sm btn-primary">接受此回应</button>
+                                        <button class="btn btn-sm btn-outline-gray ml-2">忽略</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">关闭</button>
+                    <button type="button" class="btn btn-success">
+                        <i class="fas fa-handshake"></i> 我有闲置，去回应
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 发布求购模态框 -->
+    <div class="modal fade" id="publishRequestModal" tabindex="-1" aria-labelledby="publishRequestModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="publishRequestModalLabel">发布求购信息</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <form id="publish-request-form">
+                        <div class="mb-4">
+                            <label for="request-title" class="form-label">求购标题 <span class="text-danger">*</span></label>
+                            <input type="text" class="form-control" id="request-title" placeholder="请输入求购标题" required>
+                        </div>
+                        
+                        <div class="mb-4">
+                            <label for="request-category" class="form-label">商品分类 <span class="text-danger">*</span></label>
+                            <select class="form-select" id="request-category" required>
+                                <option value="">请选择分类</option>
+                                <option value="book">图书文具</option>
+                                <option value="electronics">电子产品</option>
+                                <option value="clothing">服装鞋帽</option>
+                                <option value="digital">数码产品</option>
+                                <option value="sports">运动户外</option>
+                                <option value="beauty">美妆个护</option>
+                                <option value="home">家居日用</option>
+                                <option value="other">其他分类</option>
+                            </select>
+                        </div>
+                        
+                        <div class="mb-4">
+                            <label class="form-label">预算价格 <span class="text-danger">*</span></label>
+                            <div class="input-group">
+                                <span class="input-group-text">¥</span>
+                                <input type="number" class="form-control" id="price-min" placeholder="最低价" min="0" step="0.01" required>
+                                <span class="input-group-text">-</span>
+                                <input type="number" class="form-control" id="price-max" placeholder="最高价" min="0" step="0.01" required>
+                            </div>
+                        </div>
+                        
+                        <div class="mb-4">
+                            <label for="request-desc" class="form-label">详细描述 <span class="text-danger">*</span></label>
+                            <textarea class="form-control" id="request-desc" rows="5" placeholder="请详细描述您求购的商品信息，如品牌、型号、成色要求等" required></textarea>
+                        </div>
+                        
+                        <div class="mb-4">
+                            <label for="request-tags" class="form-label">标签</label>
+                            <input type="text" class="form-control" id="request-tags" placeholder="请输入标签，多个标签用逗号分隔">
+                            <div class="form-text">添加合适的标签可以让更多人找到您的求购信息</div>
+                        </div>
+                        
+                        <div class="mb-4">
+                            <label for="request-location" class="form-label">交易地点 <span class="text-danger">*</span></label>
+                            <select class="form-select" id="request-location" required>
+                                <option value="">请选择交易地点</option>
+                                <option value="south">南校区</option>
+                                <option value="north">北校区</option>
+                                <option value="east">东校区</option>
+                                <option value="west">西校区</option>
+                                <option value="any">任意校区</option>
+                            </select>
+                        </div>
+                    </form>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">取消</button>
+                    <button type="button" class="btn btn-primary" onclick="submitPublishRequest()">发布求购信息</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 页脚 -->
+    <footer class="footer">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-4 col-md-6">
+                    <div class="footer-col">
+                        <div class="footer-logo">
+                            <i class="fas fa-shopping-bag text-primary"></i>
+                            <span class="ml-2">校园二手交易</span>
+                        </div>
+                        <p class="footer-description">
+                            校园二手交易平台致力于为大学生提供安全、便捷的二手物品交易服务，让闲置物品找到新主人，同时帮助同学们节省开支。
+                        </p>
+                        <div class="footer-social">
+                            <a href="#" class="social-link" target="_blank"><i class="fab fa-weixin text-primary mr-3"></i></a>
+                            <a href="#" class="social-link" target="_blank"><i class="fab fa-weibo text-danger mr-3"></i></a>
+                            <a href="#" class="social-link" target="_blank"><i class="fab fa-qq text-info"></i></a>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-2 col-md-6">
+                    <div class="footer-col">
+                        <h3 class="footer-title">平台服务</h3>
+                        <ul class="footer-links">
+                            <li><a href="#">关于我们</a></li>
+                            <li><a href="#">联系我们</a></li>
+                            <li><a href="#">加入我们</a></li>
+                            <li><a href="#">用户协议</a></li>
+                            <li><a href="#">隐私政策</a></li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="col-lg-2 col-md-6">
+                    <div class="footer-col">
+                        <h3 class="footer-title">帮助中心</h3>
+                        <ul class="footer-links">
+                            <li><a href="#">常见问题</a></li>
+                            <li><a href="#">交易指南</a></li>
+                            <li><a href="#">安全提示</a></li>
+                            <li><a href="#">投诉建议</a></li>
+                            <li><a href="#">意见反馈</a></li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6">
+                    <div class="footer-col">
+                        <h3 class="footer-title">联系我们</h3>
+                        <ul class="footer-links">
+                            <li><i class="fas fa-map-marker-alt mr-2"></i> 中国·北京市海淀区中关村南大街5号</li>
+                            <li><i class="fas fa-phone mr-2"></i> 400-123-4567</li>
+                            <li><i class="fas fa-envelope mr-2"></i> contact@campus二手交易.com</li>
+                            <li><i class="fas fa-clock mr-2"></i> 周一至周日 9:00-22:00</li>
+                        </ul>
+                        <div class="footer-qrcode">
+                            <img src="https://via.placeholder.com/120" alt="公众号二维码" class="qrcode-img">
+                            <span class="qrcode-text">扫码关注公众号</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>© 2023 校园二手交易平台 版权所有 | 京ICP备12345678号-1</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- 引入Bootstrap JS -->
+    <script src="https://cdn.bootcdn.net/ajax/libs/twitter-bootstrap/5.1.3/js/bootstrap.bundle.min.js"></script>
+    <!-- 引入自定义JavaScript -->
+    <script>
+        // 显示求购详情
+        function showRequestDetail(requestId) {
+            // 这里可以根据ID加载对应的求购信息详情
+            // 模拟根据ID加载数据
+            const requestDetails = {
+                1: {
+                    title: '求购Python编程从入门到实践 第二版',
+                    price: '¥30-50',
+                    status: '进行中',
+                    time: '2023-05-15 10:30',
+                    location: '南校区',
+                    username: 'student1',
+                    description: '求购《Python编程从入门到实践》第二版，要求九成新以上，无笔记或笔记较少。希望是正版图书，最好能够当面交易。\n\n本人是计算机专业的大一学生，刚开始学习Python编程，听说这本书是入门的经典教材，所以想购买一本二手的，价格合适的话可以接受。\n\n另外，如果有配套的学习资料或者学习心得，也欢迎一起分享。'
+                },
+                2: {
+                    title: '求购二手小米Air 13.3英寸笔记本电脑',
+                    price: '¥2000-3000',
+                    status: '进行中',
+                    time: '2023-05-14 15:30',
+                    location: '北校区',
+                    username: 'student2',
+                    description: '求购二手小米Air 13.3英寸笔记本电脑，配置i5或i7处理器，8G以上内存，256G以上固态硬盘。要求外观完好，无明显划痕，电池续航正常，可流畅运行编程软件。\n\n主要用于编程学习和日常办公，希望性价比高一些。如果有原装充电器和包装盒就更好了。'
+                },
+                3: {
+                    title: '求购羽毛球拍和羽毛球套装',
+                    price: '¥50-100',
+                    status: '已完成',
+                    time: '2023-05-13 09:20',
+                    location: '东校区',
+                    username: 'student3',
+                    description: '求购羽毛球拍一副（双打用，两支），最好是尤尼克斯或李宁品牌，要求球拍无损坏，网线张力正常。同时求购一盒羽毛球（12个装），新旧不限但要能正常使用。'
+                },
+                4: {
+                    title: '求购考研英语词汇书和历年真题',
+                    price: '¥30-80',
+                    status: '进行中',
+                    time: '2023-05-12 16:45',
+                    location: '南校区',
+                    username: 'student4',
+                    description: '求购考研英语词汇书（如红宝书、恋恋有词等）和考研英语历年真题（近十年）。词汇书希望九成新以上，真题最好是未做过的或者笔记较少的。可以分开购买。\n\n明年打算考研，想提前准备英语复习，有闲置的同学可以联系我。'
+                },
+                5: {
+                    title: '求购iPhone充电器和数据线',
+                    price: '¥20-50',
+                    status: '已完成',
+                    time: '2023-05-11 14:10',
+                    location: '西校区',
+                    username: 'student5',
+                    description: '求购iPhone原装或MFi认证的充电器和数据线，适用于iPhone 11及以上机型。要求功能正常，最好能提供购买凭证。可单独购买充电器或数据线。\n\n原装的不小心遗失了，想买个二手的先用着，有闲置的同学请联系我。'
+                }
+            };
+
+            const detail = requestDetails[requestId] || requestDetails[1];
+            
+            // 更新模态框内容
+            document.getElementById('detail-title').textContent = detail.title;
+            document.querySelector('.detail-price span:last-child').textContent = detail.price;
+            document.querySelector('.detail-status span:last-child').className = detail.status === '进行中' ? 'badge bg-primary' : 'badge bg-success';
+            document.querySelector('.detail-status span:last-child').textContent = detail.status;
+            document.getElementById('detail-time').textContent = detail.time;
+            document.getElementById('detail-location').textContent = detail.location;
+            document.getElementById('detail-username').textContent = detail.username;
+            
+            // 处理多行文本
+            const descriptionElement = document.querySelector('.detail-description p');
+            descriptionElement.innerHTML = detail.description.replace(/\n/g, '<br>');
+            
+            // 显示模态框
+            const requestDetailModal = new bootstrap.Modal(document.getElementById('requestDetailModal'));
+            requestDetailModal.show();
+        }
+
+        // 提交发布求购信息
+        function submitPublishRequest() {
+            // 这里可以添加表单验证和提交逻辑
+            alert('求购信息发布成功！');
+            const publishRequestModal = bootstrap.Modal.getInstance(document.getElementById('publishRequestModal'));
+            publishRequestModal.hide();
+            // 重置表单
+            document.getElementById('publish-request-form').reset();
+        }
+
+        // 筛选功能
+        document.getElementById('category-filter').addEventListener('change', function() {
+            const category = this.value;
+            filterRequests(category);
+        });
+
+        document.getElementById('sort-filter').addEventListener('change', function() {
+            const sortBy = this.value;
+            sortRequests(sortBy);
+        });
+
+        document.getElementById('search-input').addEventListener('input', function() {
+            const keyword = this.value.toLowerCase();
+            searchRequests(keyword);
+        });
+
+        // 模拟筛选功能
+        function filterRequests(category) {
+            console.log('筛选分类：', category);
+            // 实际项目中这里可以根据分类筛选显示对应的求购信息
+        }
+
+        function sortRequests(sortBy) {
+            console.log('排序方式：', sortBy);
+            // 实际项目中这里可以根据排序方式重新排序求购信息
+        }
+
+        function searchRequests(keyword) {
+            console.log('搜索关键词：', keyword);
+            // 实际项目中这里可以根据关键词搜索求购信息
+        }
+    </script>
+</body>
+</html>

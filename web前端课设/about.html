@@ -1,0 +1,1195 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>关于我们 - 校园二手交易平台</title>
+    <link rel="stylesheet" href="https://cdn.bootcdn.net/ajax/libs/twitter-bootstrap/5.1.3/css/bootstrap.min.css">
+    <link rel="stylesheet" href="https://cdn.bootcdn.net/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="https://cdn.bootcdn.net/ajax/libs/animate.css/4.1.1/animate.min.css">
+    <style>
+        /* 自定义样式 */
+        :root {
+            --primary-color: #007bff;
+            --secondary-color: #6c757d;
+            --success-color: #28a745;
+            --danger-color: #dc3545;
+            --warning-color: #ffc107;
+            --info-color: #17a2b8;
+            --light-color: #f8f9fa;
+            --dark-color: #343a40;
+            --gray-100: #f8f9fa;
+            --gray-200: #e9ecef;
+            --gray-300: #dee2e6;
+            --gray-400: #ced4da;
+            --gray-500: #adb5bd;
+            --gray-600: #6c757d;
+            --gray-700: #495057;
+            --gray-800: #343a40;
+            --gray-900: #212529;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'PingFang SC', 'Microsoft YaHei', sans-serif;
+            color: var(--gray-800);
+            background-color: var(--gray-100);
+            line-height: 1.6;
+        }
+
+        a {
+            color: var(--primary-color);
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        a:hover {
+            color: #0056b3;
+            text-decoration: none;
+        }
+
+        /* 导航栏样式 */
+        .navbar {
+            background-color: #fff;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+            padding: 0.75rem 1rem;
+        }
+
+        .navbar-brand {
+            font-size: 1.5rem;
+            font-weight: 600;
+            color: var(--primary-color);
+            display: flex;
+            align-items: center;
+        }
+
+        .navbar-brand i {
+            font-size: 1.8rem;
+        }
+
+        .nav-link {
+            font-weight: 500;
+            color: var(--gray-700);
+            margin-left: 1rem;
+            position: relative;
+        }
+
+        .nav-link:hover {
+            color: var(--primary-color);
+        }
+
+        .nav-link.active {
+            color: var(--primary-color);
+        }
+
+        .nav-link.active::after {
+            content: '';
+            position: absolute;
+            bottom: -2px;
+            left: 0;
+            width: 100%;
+            height: 2px;
+            background-color: var(--primary-color);
+        }
+
+        /* 页面头部样式 */
+        .page-header {
+            background-color: var(--primary-color);
+            color: white;
+            padding: 6rem 0 4rem;
+            text-align: center;
+            background-image: linear-gradient(135deg, var(--primary-color) 0%, #0056b3 100%);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .page-header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: url('https://cdn.pixabay.com/photo/2016/06/05/07/49/abstract-1436036_1280.png');
+            background-repeat: repeat;
+            background-size: cover;
+            opacity: 0.1;
+            z-index: 0;
+        }
+
+        .page-header h1 {
+            font-size: 3rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        .page-header p {
+            font-size: 1.25rem;
+            margin-bottom: 0;
+            position: relative;
+            z-index: 1;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        /* 主要内容区域样式 */
+        .main-content {
+            margin-top: -3rem;
+            position: relative;
+            z-index: 2;
+        }
+
+        .section {
+            padding: 4rem 0;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .section-title h2 {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--gray-800);
+            margin-bottom: 1rem;
+            position: relative;
+            display: inline-block;
+        }
+
+        .section-title h2::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 3px;
+            background-color: var(--primary-color);
+        }
+
+        .section-title p {
+            color: var(--gray-600);
+            font-size: 1.1rem;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        /* 卡片样式 */
+        .card {
+            border: none;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .card-title {
+            font-size: 1.25rem;
+            font-weight: 600;
+            color: var(--gray-800);
+            margin-bottom: 0.75rem;
+        }
+
+        /* 按钮样式 */
+        .btn {
+            font-weight: 500;
+            padding: 0.75rem 1.5rem;
+            border-radius: 4px;
+            transition: all 0.3s ease;
+        }
+
+        .btn-primary {
+            background-color: var(--primary-color);
+            border-color: var(--primary-color);
+        }
+
+        .btn-primary:hover {
+            background-color: #0056b3;
+            border-color: #0056b3;
+        }
+
+        .btn-outline-primary {
+            color: var(--primary-color);
+            border-color: var(--primary-color);
+        }
+
+        .btn-outline-primary:hover {
+            background-color: var(--primary-color);
+            color: white;
+        }
+
+        /* 图标样式 */
+        .icon {
+            font-size: 2rem;
+            color: var(--primary-color);
+            margin-bottom: 1rem;
+        }
+
+        /* 团队成员样式 */
+        .team-member {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+
+        .team-member img {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            object-fit: cover;
+            margin-bottom: 1rem;
+            border: 4px solid #fff;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+        }
+
+        .team-member h3 {
+            font-size: 1.25rem;
+            font-weight: 600;
+            margin-bottom: 0.25rem;
+        }
+
+        .team-member p {
+            color: var(--gray-600);
+            margin-bottom: 0.5rem;
+        }
+
+        /* 时间线样式 */
+        .timeline {
+            position: relative;
+            margin: 3rem 0;
+        }
+
+        .timeline::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 2px;
+            height: 100%;
+            background-color: var(--gray-300);
+        }
+
+        .timeline-item {
+            position: relative;
+            padding: 2rem 0;
+        }
+
+        .timeline-item:nth-child(odd) .timeline-content {
+            text-align: right;
+            margin-right: 50%;
+            margin-left: 0;
+        }
+
+        .timeline-item:nth-child(even) .timeline-content {
+            text-align: left;
+            margin-left: 50%;
+            margin-right: 0;
+        }
+
+        .timeline-content {
+            width: calc(50% - 2rem);
+            padding: 1.5rem;
+            background-color: #fff;
+            border-radius: 8px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        .timeline-date {
+            font-weight: 600;
+            color: var(--primary-color);
+            margin-bottom: 0.5rem;
+        }
+
+        .timeline-title {
+            font-size: 1.25rem;
+            font-weight: 600;
+            color: var(--gray-800);
+            margin-bottom: 0.5rem;
+        }
+
+        .timeline-dot {
+            position: absolute;
+            top: 2.5rem;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            background-color: var(--primary-color);
+            border: 4px solid #fff;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        }
+
+        /* 常见问题样式 */
+        .faq-item {
+            margin-bottom: 1.5rem;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        }
+
+        .faq-question {
+            width: 100%;
+            text-align: left;
+            padding: 1.5rem;
+            background-color: #fff;
+            border: none;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 1.1rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: background-color 0.3s ease;
+        }
+
+        .faq-question:hover {
+            background-color: var(--gray-50);
+        }
+
+        .faq-answer {
+            padding: 0 1.5rem 1.5rem;
+            background-color: var(--gray-50);
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease;
+        }
+
+        .faq-item.active .faq-answer {
+            max-height: 500px;
+        }
+
+        .faq-item.active .faq-question i {
+            transform: rotate(180deg);
+        }
+
+        /* 页脚样式 */
+        .footer {
+            background-color: var(--gray-800);
+            color: #fff;
+            padding: 3rem 0 2rem;
+        }
+
+        .footer-logo {
+            font-size: 1.8rem;
+            font-weight: 600;
+            color: #fff;
+            display: flex;
+            align-items: center;
+            margin-bottom: 1.5rem;
+        }
+
+        .footer-logo i {
+            font-size: 2rem;
+            color: var(--primary-color);
+        }
+
+        .footer-description {
+            color: var(--gray-400);
+            margin-bottom: 1.5rem;
+            line-height: 1.8;
+        }
+
+        .social-links a {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background-color: rgba(255, 255, 255, 0.1);
+            color: #fff;
+            margin-right: 1rem;
+            transition: all 0.3s ease;
+        }
+
+        .social-links a:hover {
+            background-color: var(--primary-color);
+            transform: translateY(-3px);
+        }
+
+        .footer-title {
+            font-size: 1.25rem;
+            font-weight: 600;
+            color: #fff;
+            margin-bottom: 1.5rem;
+        }
+
+        .footer-links {
+            list-style: none;
+            padding: 0;
+        }
+
+        .footer-links li {
+            margin-bottom: 0.75rem;
+        }
+
+        .footer-links a {
+            color: var(--gray-400);
+            display: inline-block;
+            transition: all 0.3s ease;
+        }
+
+        .footer-links a:hover {
+            color: #fff;
+            transform: translateX(3px);
+        }
+
+        .footer-links li i {
+            font-size: 1rem;
+            margin-right: 0.5rem;
+            color: var(--primary-color);
+        }
+
+        .footer-top {
+            padding-bottom: 2rem;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            margin-bottom: 2rem;
+        }
+
+        /* 响应式样式 */
+        @media (max-width: 768px) {
+            .page-header {
+                padding: 4rem 0 3rem;
+            }
+
+            .page-header h1 {
+                font-size: 2rem;
+            }
+
+            .page-header p {
+                font-size: 1rem;
+            }
+
+            .section-title h2 {
+                font-size: 2rem;
+            }
+
+            .timeline::before {
+                left: 2rem;
+            }
+
+            .timeline-item:nth-child(odd) .timeline-content,
+            .timeline-item:nth-child(even) .timeline-content {
+                margin-left: 4rem;
+                margin-right: 0;
+                width: calc(100% - 4rem);
+                text-align: left;
+            }
+
+            .timeline-dot {
+                left: 2rem;
+            }
+        }
+
+        /* 动画效果 */
+        .fade-in {
+            animation: fadeIn 0.8s ease-in;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* 表单样式 */
+        .form-control {
+            border-radius: 4px;
+            border-color: var(--gray-300);
+            transition: all 0.3s ease;
+        }
+
+        .form-control:focus {
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 0.2rem rgba(0, 123, 255, 0.25);
+        }
+
+        /* 服务项目样式 */
+        .service-item {
+            text-align: center;
+            padding: 2rem;
+            background-color: #fff;
+            border-radius: 8px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            height: 100%;
+        }
+
+        .service-item:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .service-icon {
+            font-size: 3rem;
+            color: var(--primary-color);
+            margin-bottom: 1.5rem;
+        }
+
+        /* 评分样式 */
+        .rating {
+            color: var(--warning-color);
+        }
+    </style>
+</head>
+
+<body>
+    <!-- 导航栏 -->
+    <nav class="navbar navbar-expand-lg sticky-top">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">
+                <i class="fas fa-shopping-bag"></i>
+                <span>校园二手交易</span>
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse"
+                data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false"
+                aria-label="Toggle navigation">
+                <i class="fas fa-bars"></i>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarSupportedContent">
+                <ul class="navbar-nav ml-auto mb-2 mb-lg-0">
+                    <li class="nav-item">
+                        <a class="nav-link" href="index.html">首页</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="category.html">商品分类</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="hot.html">热门推荐</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="request.html">求购信息</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link active" href="about.html">关于我们</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- 页面头部 -->
+    <header class="page-header">
+        <div class="container">
+            <h1 class="animate__animated animate__fadeInDown">关于我们</h1>
+            <p class="animate__animated animate__fadeInUp" style="animation-delay: 0.3s;">了解校园二手交易平台的使命、团队和发展历程</p>
+        </div>
+    </header>
+
+    <!-- 主要内容 -->
+    <main class="main-content">
+        <div class="container">
+            <!-- 平台介绍 -->
+            <section id="about-us" class="section mb-16">
+                <div class="section-title">
+                    <h2>平台介绍</h2>
+                    <p>校园二手交易平台致力于为大学生提供安全、便捷的二手物品交易服务</p>
+                </div>
+
+                <div class="row">
+                    <div class="col-lg-6 mb-8 mb-lg-0">
+                        <div class="fade-in">
+                            <img src="https://cdn.pixabay.com/photo/2016/11/18/16/16/computer-1835489_1280.jpg"
+                                alt="校园二手交易平台" class="img-fluid rounded-lg shadow-lg">
+                        </div>
+                    </div>
+                    <div class="col-lg-6">
+                        <div class="fade-in">
+                            <h3 class="text-2xl font-bold text-gray-800 mb-4">我们的使命</h3>
+                            <p class="text-gray-600 mb-4">
+                                校园二手交易平台成立于2020年，是一个专注于服务高校师生的二手物品交易平台。我们的使命是为大学生创造一个安全、便捷、高效的交易环境，让闲置物品找到新主人，减少资源浪费，倡导环保理念。
+                            </p>
+
+                            <h3 class="text-2xl font-bold text-gray-800 mb-4">我们的愿景</h3>
+                            <p class="text-gray-600 mb-4">成为全国高校最值得信赖的二手交易平台，构建一个充满活力的校园循环经济生态系统，助力绿色校园建设。</p>
+
+                            <h3 class="text-2xl font-bold text-gray-800 mb-4">核心价值观</h3>
+                            <ul class="list-unstyled mb-0">
+                                <li class="d-flex align-items-center mb-3">
+                                    <i class="fas fa-check-circle text-primary mr-3"></i>
+                                    <span>诚信为本 - 打造诚信交易环境</span>
+                                </li>
+                                <li class="d-flex align-items-center mb-3">
+                                    <i class="fas fa-check-circle text-primary mr-3"></i>
+                                    <span>用户至上 - 以用户需求为中心</span>
+                                </li>
+                                <li class="d-flex align-items-center mb-3">
+                                    <i class="fas fa-check-circle text-primary mr-3"></i>
+                                    <span>创新进取 - 不断优化产品体验</span>
+                                </li>
+                                <li class="d-flex align-items-center">
+                                    <i class="fas fa-check-circle text-primary mr-3"></i>
+                                    <span>绿色环保 - 推动资源循环利用</span>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 团队成员 -->
+            <section id="team" class="section mb-16 bg-white py-16">
+                <div class="container">
+                    <div class="section-title">
+                        <h2>核心团队</h2>
+                        <p>我们的团队由充满激情和创造力的年轻人组成</p>
+                    </div>
+
+                    <div class="row">
+                        <div class="col-lg-3 col-md-6 mb-6">
+                            <div class="team-member">
+                                <img src="https://randomuser.me/api/portraits/women/44.jpg" alt="创始人 - 张三"
+                                    class="team-photo">
+                                <h3>张三</h3>
+                                <p>创始人 & CEO</p>
+                                <div class="rating">
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                </div>
+                                <p class="mt-2 text-gray-600">前腾讯产品经理，北京大学计算机硕士，拥有丰富的产品运营经验</p>
+                            </div>
+                        </div>
+                        <div class="col-lg-3 col-md-6 mb-6">
+                            <div class="team-member">
+                                <img src="https://randomuser.me/api/portraits/men/32.jpg" alt="技术总监 - 李四"
+                                    class="team-photo">
+                                <h3>李四</h3>
+                                <p>技术总监</p>
+                                <div class="rating">
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                </div>
+                                <p class="mt-2 text-gray-600">前阿里巴巴高级工程师，清华大学计算机博士，技术达人</p>
+                            </div>
+                        </div>
+                        <div class="col-lg-3 col-md-6 mb-6">
+                            <div class="team-member">
+                                <img src="https://randomuser.me/api/portraits/women/68.jpg" alt="运营总监 - 王五"
+                                    class="team-photo">
+                                <h3>王五</h3>
+                                <p>运营总监</p>
+                                <div class="rating">
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star-half-alt"></i>
+                                </div>
+                                <p class="mt-2 text-gray-600">前美团运营负责人，浙江大学MBA，擅长市场推广与用户增长</p>
+                            </div>
+                        </div>
+                        <div class="col-lg-3 col-md-6 mb-6">
+                            <div class="team-member">
+                                <img src="https://randomuser.me/api/portraits/men/22.jpg" alt="设计总监 - 赵六"
+                                    class="team-photo">
+                                <h3>赵六</h3>
+                                <p>设计总监</p>
+                                <div class="rating">
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star-half-alt"></i>
+                                </div>
+                                <p class="mt-2 text-gray-600">资深UI/UX设计师，曾获国际设计大奖，专注用户体验设计</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 服务理念 -->
+            <section id="services" class="section mb-16">
+                <div class="section-title">
+                    <h2>服务理念</h2>
+                    <p>我们始终坚持以用户为中心，提供优质服务</p>
+                </div>
+
+                <div class="row">
+                    <div class="col-lg-4 col-md-6 mb-6">
+                        <div class="service-item">
+                            <div class="service-icon">
+                                <i class="fas fa-shield-alt"></i>
+                            </div>
+                            <h3 class="text-xl font-bold text-gray-800 mb-3">安全保障</h3>
+                            <p class="text-gray-600">严格的用户身份验证和商品审核机制，保障交易安全</p>
+                        </div>
+                    </div>
+                    <div class="col-lg-4 col-md-6 mb-6">
+                        <div class="service-item">
+                            <div class="service-icon">
+                                <i class="fas fa-bolt"></i>
+                            </div>
+                            <h3 class="text-xl font-bold text-gray-800 mb-3">高效便捷</h3>
+                            <p class="text-gray-600">简洁的操作界面，快速发布和查找商品，节省时间</p>
+                        </div>
+                    </div>
+                    <div class="col-lg-4 col-md-6 mb-6">
+                        <div class="service-item">
+                            <div class="service-icon">
+                                <i class="fas fa-headset"></i>
+                            </div>
+                            <h3 class="text-xl font-bold text-gray-800 mb-3">贴心服务</h3>
+                            <p class="text-gray-600">7×12小时客服支持，及时解决用户问题，提供帮助</p>
+                        </div>
+                    </div>
+                    <div class="col-lg-4 col-md-6 mb-6">
+                        <div class="service-item">
+                            <div class="service-icon">
+                                <i class="fas fa-recycle"></i>
+                            </div>
+                            <h3 class="text-xl font-bold text-gray-800 mb-3">环保节能</h3>
+                            <p class="text-gray-600">推广二手交易文化，减少资源浪费，助力绿色校园建设</p>
+                        </div>
+                    </div>
+                    <div class="col-lg-4 col-md-6 mb-6">
+                        <div class="service-item">
+                            <div class="service-icon">
+                                <i class="fas fa-hand-holding-heart"></i>
+                            </div>
+                            <h3 class="text-xl font-bold text-gray-800 mb-3">公益精神</h3>
+                            <p class="text-gray-600">定期组织爱心捐赠活动，帮助有需要的学生</p>
+                        </div>
+                    </div>
+                    <div class="col-lg-4 col-md-6 mb-6">
+                        <div class="service-item">
+                            <div class="service-icon">
+                                <i class="fas fa-bullseye"></i>
+                            </div>
+                            <h3 class="text-xl font-bold text-gray-800 mb-3">精准匹配</h3>
+                            <p class="text-gray-600">智能推荐算法，为用户精准匹配感兴趣的商品</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 发展历程 -->
+            <section id="history" class="section mb-16 bg-white py-16">
+                <div class="container">
+                    <div class="section-title">
+                        <h2>发展历程</h2>
+                        <p>记录校园二手交易平台的成长足迹</p>
+                    </div>
+
+                    <div class="timeline">
+                        <div class="timeline-item">
+                            <div class="timeline-dot"></div>
+                            <div class="timeline-content">
+                                <div class="timeline-date">2020年3月</div>
+                                <div class="timeline-title">平台正式上线</div>
+                                <p class="text-gray-600">校园二手交易平台在北京大学首次上线，仅支持本校学生使用</p>
+                            </div>
+                        </div>
+                        <div class="timeline-item">
+                            <div class="timeline-dot"></div>
+                            <div class="timeline-content">
+                                <div class="timeline-date">2020年9月</div>
+                                <div class="timeline-title">扩展至5所高校</div>
+                                <p class="text-gray-600">平台用户突破1万人，扩展至北京5所高校</p>
+                            </div>
+                        </div>
+                        <div class="timeline-item">
+                            <div class="timeline-dot"></div>
+                            <div class="timeline-content">
+                                <div class="timeline-date">2021年6月</div>
+                                <div class="timeline-title">获得天使轮融资</div>
+                                <p class="text-gray-600">获得数百万天使轮融资，开始全国高校扩展计划</p>
+                            </div>
+                        </div>
+                        <div class="timeline-item">
+                            <div class="timeline-dot"></div>
+                            <div class="timeline-content">
+                                <div class="timeline-date">2021年12月</div>
+                                <div class="timeline-title">覆盖50所高校</div>
+                                <p class="text-gray-600">平台覆盖全国50所高校，累计交易额突破1000万元</p>
+                            </div>
+                        </div>
+                        <div class="timeline-item">
+                            <div class="timeline-dot"></div>
+                            <div class="timeline-content">
+                                <div class="timeline-date">2022年9月</div>
+                                <div class="timeline-title">获得A轮融资</div>
+                                <p class="text-gray-600">获得数千万A轮融资，用户突破50万人</p>
+                            </div>
+                        </div>
+                        <div class="timeline-item">
+                            <div class="timeline-dot"></div>
+                            <div class="timeline-content">
+                                <div class="timeline-date">2023年5月</div>
+                                <div class="timeline-title">覆盖200所高校</div>
+                                <p class="text-gray-600">平台覆盖全国200所高校，成为校园二手交易领域领先平台</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 常见问题 -->
+            <section id="faq" class="section mb-16">
+                <div class="section-title">
+                    <h2>常见问题</h2>
+                    <p>解答用户常见疑问，帮助您更好地使用平台</p>
+                </div>
+
+                <div class="row">
+                    <div class="col-lg-6 offset-lg-3">
+                        <div class="faq-item active">
+                            <button class="faq-question">
+                                如何注册成为平台用户？
+                                <i class="fas fa-chevron-down ml-2 transition-transform duration-300"></i>
+                            </button>
+                            <div class="faq-answer">
+                                <p class="text-gray-600">注册非常简单，只需使用您的学生证号或校园邮箱进行注册，完成身份验证后即可使用平台全部功能。</p>
+                            </div>
+                        </div>
+                        <div class="faq-item">
+                            <button class="faq-question">
+                                平台如何保障交易安全？
+                                <i class="fas fa-chevron-down ml-2 transition-transform duration-300"></i>
+                            </button>
+                            <div class="faq-answer">
+                                <p class="text-gray-600">
+                                    我们通过多重措施保障交易安全：严格的用户身份验证、实名认证、交易评价系统、投诉处理机制等。同时，我们建议用户优先选择线上支付，以获得更好的交易保障。</p>
+                            </div>
+                        </div>
+                        <div class="faq-item">
+                            <button class="faq-question">
+                                发布商品需要注意什么？
+                                <i class="fas fa-chevron-down ml-2 transition-transform duration-300"></i>
+                            </button>
+                            <div class="faq-answer">
+                                <p class="text-gray-600">
+                                    发布商品时，请确保提供真实、准确的商品信息，包括清晰的商品图片、详细的商品描述、真实的价格等。请勿发布违禁物品或侵权商品，否则平台将依法处理。</p>
+                            </div>
+                        </div>
+                        <div class="faq-item">
+                            <button class="faq-question">
+                                遇到交易纠纷怎么办？
+                                <i class="fas fa-chevron-down ml-2 transition-transform duration-300"></i>
+                            </button>
+                            <div class="faq-answer">
+                                <p class="text-gray-600">
+                                    如遇交易纠纷，建议您先与对方协商解决。若协商不成，可向平台提交申诉，并提供相关证据，我们的客服团队将在24小时内介入处理，维护您的合法权益。</p>
+                            </div>
+                        </div>
+                        <div class="faq-item">
+                            <button class="faq-question">
+                                平台会收取交易费用吗？
+                                <i class="fas fa-chevron-down ml-2 transition-transform duration-300"></i>
+                            </button>
+                            <div class="faq-answer">
+                                <p class="text-gray-600">目前平台对普通用户不收取交易费用，您可以免费发布商品和购买商品。未来我们可能会推出增值服务，具体收费标准将另行通知。</p>
+                            </div>
+                        </div>
+                        <div class="faq-item">
+                            <button class="faq-question">
+                                如何联系客服？
+                                <i class="fas fa-chevron-down ml-2 transition-transform duration-300"></i>
+                            </button>
+                            <div class="faq-answer">
+                                <p class="text-gray-600">
+                                    您可以通过以下方式联系我们：在线客服（工作日9:00-22:00）、客服邮箱（service@campus二手交易.com）、客服电话（400-123-4567）。我们会尽快回复您的问题。
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 联系我们 -->
+            <section id="contact" class="section mb-16">
+                <div class="section-title">
+                    <h2>联系我们</h2>
+                    <p>有任何问题或建议，请随时与我们联系</p>
+                </div>
+
+                <div class="row">
+                    <div class="col-lg-6 mb-6">
+                        <div class="card">
+                            <div class="card-body">
+                                <h3 class="text-xl font-bold text-gray-800 mb-4">联系信息</h3>
+                                <div class="mb-4">
+                                    <div class="d-flex align-items-start mb-3">
+                                        <i class="fas fa-map-marker-alt text-primary mr-3 mt-1"></i>
+                                        <p class="text-gray-600">北京市海淀区中关村科技园区8号楼15层</p>
+                                    </div>
+                                    <div class="d-flex align-items-center mb-3">
+                                        <i class="fas fa-phone text-primary mr-3"></i>
+                                        <p class="text-gray-600">400-123-4567</p>
+                                    </div>
+                                    <div class="d-flex align-items-center mb-3">
+                                        <i class="fas fa-envelope text-primary mr-3"></i>
+                                        <p class="text-gray-600">service@campus二手交易.com</p>
+                                    </div>
+                                    <div class="d-flex align-items-center">
+                                        <i class="fas fa-clock text-primary mr-3"></i>
+                                        <p class="text-gray-600">工作时间: 9:00-22:00</p>
+                                    </div>
+                                </div>
+
+                                <h3 class="text-xl font-bold text-gray-800 mb-4">关注我们</h3>
+                                <div class="mb-4">
+                                    <div class="row">
+                                        <div class="col-4 text-center">
+                                            <i class="fab fa-weixin text-4xl text-green-600 mb-2"></i>
+                                            <p class="text-gray-600">微信公众号</p>
+                                        </div>
+                                        <div class="col-4 text-center">
+                                            <i class="fab fa-weibo text-4xl text-red-500 mb-2"></i>
+                                            <p class="text-gray-600">官方微博</p>
+                                        </div>
+                                        <div class="col-4 text-center">
+                                            <i class="fab fa-qq text-4xl text-blue-500 mb-2"></i>
+                                            <p class="text-gray-600">QQ群</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-lg-6 mb-6">
+                        <div class="card">
+                            <div class="card-body">
+                                <h3 class="text-xl font-bold text-gray-800 mb-4">给我们留言</h3>
+                                <form id="contact-form">
+                                    <div class="mb-4">
+                                        <label for="name" class="form-label">姓名</label>
+                                        <input type="text" class="form-control" id="name" placeholder="请输入您的姓名">
+                                    </div>
+                                    <div class="mb-4">
+                                        <label for="email" class="form-label">邮箱</label>
+                                        <input type="email" class="form-control" id="email" placeholder="请输入您的邮箱">
+                                    </div>
+                                    <div class="mb-4">
+                                        <label for="subject" class="form-label">主题</label>
+                                        <input type="text" class="form-control" id="subject" placeholder="请输入留言主题">
+                                    </div>
+                                    <div class="mb-4">
+                                        <label for="message" class="form-label">留言内容</label>
+                                        <textarea class="form-control" id="message" rows="4"
+                                            placeholder="请输入您的留言内容"></textarea>
+                                    </div>
+                                    <button type="button" class="btn btn-primary w-100"
+                                        onclick="submitContactForm()">提交留言</button>
+                                </form>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 加入我们 -->
+            <section id="join-us" class="mb-16">
+                <div class="section-title">
+                    <h2>加入我们</h2>
+                    <p>与优秀的团队一起成长，共创美好未来</p>
+                </div>
+
+                <div class="card bg-gradient-to-r from-primary/5 to-primary/10">
+                    <div class="card-body p-8">
+                        <div class="row align-items-center">
+                            <div class="col-lg-6 mb-6 mb-lg-0">
+                                <h3 class="text-2xl font-bold text-gray-800 mb-4">我们正在寻找优秀的你</h3>
+                                <p class="text-gray-600 mb-6">
+                                    校园二手交易平台正在快速发展中，我们欢迎有激情、有创意、有能力的人才加入我们的团队。在这里，你将获得广阔的发展空间、富有竞争力的薪资待遇和愉快的工作氛围。</p>
+                                <ul class="list-unstyled text-gray-600 mb-6">
+                                    <li class="mb-3"><i class="fas fa-check-circle text-primary mr-2"></i>扁平化管理，透明的晋升机制
+                                    </li>
+                                    <li class="mb-3"><i
+                                            class="fas fa-check-circle text-primary mr-2"></i>弹性工作制，注重工作与生活平衡</li>
+                                    <li class="mb-3"><i class="fas fa-check-circle text-primary mr-2"></i>丰富的团队活动和培训机会
+                                    </li>
+                                    <li class="mb-3"><i class="fas fa-check-circle text-primary mr-2"></i>参与创新项目，接触前沿技术
+                                    </li>
+                                </ul>
+                                <a href="#" class="btn btn-primary">查看招聘职位</a>
+                            </div>
+                            <div class="col-lg-6">
+                                <img src="https://via.placeholder.com/600x400" alt="加入我们"
+                                    class="rounded-lg shadow-lg w-full">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <!-- 页脚 -->
+    <footer class="footer">
+        <div class="container">
+            <div class="row footer-top">
+                <div class="col-lg-4 col-md-6 mb-6">
+                    <div class="footer-logo">
+                        <i class="fas fa-shopping-bag text-primary"></i>
+                        <span class="ml-2">校园二手交易</span>
+                    </div>
+                    <p class="footer-description">
+                        校园二手交易平台致力于为大学生提供安全、便捷的二手物品交易服务，让闲置物品找到新主人，创造环保价值。
+                    </p>
+                    <div class="social-links">
+                        <a href="#" class="btn btn-outline-primary btn-sm mr-2 mb-2"><i class="fab fa-weixin"></i></a>
+                        <a href="#" class="btn btn-outline-primary btn-sm mr-2 mb-2"><i class="fab fa-weibo"></i></a>
+                        <a href="#" class="btn btn-outline-primary btn-sm mr-2 mb-2"><i class="fab fa-github"></i></a>
+                        <a href="#" class="btn btn-outline-primary btn-sm mb-2"><i class="fab fa-linkedin"></i></a>
+                    </div>
+                </div>
+
+                <div class="col-lg-2 col-md-6 mb-6">
+                    <h3 class="footer-title">关于我们</h3>
+                    <ul class="footer-links">
+                        <li><a href="#">平台介绍</a></li>
+                        <li><a href="#">核心团队</a></li>
+                        <li><a href="#">发展历程</a></li>
+                        <li><a href="#">企业文化</a></li>
+                        <li><a href="#">加入我们</a></li>
+                    </ul>
+                </div>
+
+                <div class="col-lg-2 col-md-6 mb-6">
+                    <h3 class="footer-title">帮助中心</h3>
+                    <ul class="footer-links">
+                        <li><a href="#">新手指南</a></li>
+                        <li><a href="#">常见问题</a></li>
+                        <li><a href="#">交易规则</a></li>
+                        <li><a href="#">安全保障</a></li>
+                        <li><a href="#">投诉建议</a></li>
+                    </ul>
+                </div>
+
+                <div class="col-lg-4 col-md-6 mb-6">
+                    <h3 class="footer-title">联系我们</h3>
+                    <ul class="footer-links">
+                        <li class="d-flex align-items-start">
+                            <i class="fas fa-map-marker-alt text-primary mr-2 mt-1"></i>
+                            <span>北京市海淀区中关村科技园区8号楼15层</span>
+                        </li>
+                        <li class="d-flex align-items-center">
+                            <i class="fas fa-phone text-primary mr-2"></i>
+                            <span>400-123-4567</span>
+                        </li>
+                        <li class="d-flex align-items-center">
+                            <i class="fas fa-envelope text-primary mr-2"></i>
+                            <span>service@campus二手交易.com</span>
+                        </li>
+                        <li class="d-flex align-items-center">
+                            <i class="fas fa-clock text-primary mr-2"></i>
+                            <span>工作时间: 9:00-22:00</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="border-top pt-6">
+                <div class="row">
+                    <div class="col-md-6 text-center text-md-left mb-4 mb-md-0">
+                        <p class="text-gray-600">© 2023 校园二手交易平台. 保留所有权利.</p>
+                    </div>
+                    <div class="col-md-6 text-center text-md-right">
+                        <ul class="list-inline">
+                            <li class="list-inline-item mr-3"><a href="#" class="text-gray-600">隐私政策</a></li>
+                            <li class="list-inline-item mr-3"><a href="#" class="text-gray-600">用户协议</a></li>
+                            <li class="list-inline-item"><a href="#" class="text-gray-600">免责声明</a></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JavaScript -->
+    <script src="https://cdn.bootcdn.net/ajax/libs/twitter-bootstrap/5.1.3/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // 常见问题折叠功能
+        document.addEventListener('DOMContentLoaded', function () {
+            const faqQuestions = document.querySelectorAll('.faq-question');
+
+            faqQuestions.forEach(question => {
+                question.addEventListener('click', () => {
+                    const parent = question.parentElement;
+                    parent.classList.toggle('active');
+                });
+            });
+        });
+
+        // 提交联系表单
+        function submitContactForm() {
+            const name = document.getElementById('name').value;
+            const email = document.getElementById('email').value;
+            const subject = document.getElementById('subject').value;
+            const message = document.getElementById('message').value;
+
+            if (!name || !email || !subject || !message) {
+                alert('请填写所有必填项！');
+                return;
+            }
+
+            // 这里可以添加AJAX提交表单的代码
+            alert('感谢您的留言，我们将尽快回复您！');
+            document.getElementById('contact-form').reset();
+        }
+
+        // 平滑滚动
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+
+                const targetId = this.getAttribute('href');
+                if (targetId === '#') return;
+
+                const targetElement = document.querySelector(targetId);
+                if (targetElement) {
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 80, // 减去导航栏高度
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+
+        // 导航栏滚动效果
+        window.addEventListener('scroll', function () {
+            const navbar = document.querySelector('.navbar');
+            if (window.scrollY > 50) {
+                navbar.classList.add('shadow-md');
+                navbar.classList.add('py-2');
+            } else {
+                navbar.classList.remove('shadow-md');
+                navbar.classList.remove('py-2');
+            }
+        });
+    </script>
+</body>
+
+</html>
